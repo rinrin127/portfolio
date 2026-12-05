@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:N;font-weight:900;src:url(https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.1/files/noto-sans-jp-japanese-900-normal.woff2)}
+@font-face{font-family:N;font-weight:900;src:url(https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.1/files/noto-sans-jp-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:N;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.1/files/noto-sans-jp-japanese-700-normal.woff2)}
+@font-face{font-family:N;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.1/files/noto-sans-jp-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:N;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.1/files/noto-sans-jp-japanese-500-normal.woff2)}
+@font-face{font-family:N;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.1/files/noto-sans-jp-latin-500-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:900;src:url(https://cdn.jsdelivr.net/npm/@fontsource/zen-old-mincho@5/files/zen-old-mincho-japanese-900-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(https://cdn.jsdelivr.net/npm/@fontsource/zen-old-mincho@5/files/zen-old-mincho-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#4A382F;--dark:#3B2C26;--pink:#B4505D;--soft:#D0808A;--pale:#F6E4E6;--cyan:#E8A9B0;--bg:#FBF4EC;--deep:#F5E9DD;--line:#EADCD0;--mute:#A8968A;--sub:#7A6558}
+body{width:1080px;background:var(--bg);font-family:N,sans-serif;color:var(--ink)}
+.wrap{padding:52px 48px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:30px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:20px;margin-bottom:10px}
+.kicker i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--pink);box-shadow:4px 4px 0 var(--cyan)}
+h1{font-family:M,serif;font-weight:900;font-size:66px;line-height:1.12;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--pink)}
+h1 small{font-size:44px}
+.src{text-align:right;font-weight:700;font-size:17px;line-height:1.6;color:#7A6558}
+.src b{display:inline-block;background:var(--dark);color:#fff;padding:2px 10px;border-radius:6px;margin-bottom:6px;font-size:15px}
+.sec{margin-top:22px}
+.sh{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.sh .no{background:var(--pink);color:#fff;font-weight:900;font-size:13px;border-radius:20px;padding:1px 10px}
+.sh h2{font-family:M,serif;font-size:26px;font-weight:900}
+.sh .en{margin-left:auto;font-size:12px;letter-spacing:3px;font-weight:700;color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.c h3{font-size:22px;font-weight:900;margin-bottom:6px}
+.v{height:118px;border:2px solid var(--ink);border-radius:10px;background:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.d{font-size:15.5px;font-weight:700;margin-top:7px;line-height:1.35}
+.k{font-size:15.5px;font-weight:900;color:var(--pink);line-height:1.35}
+.tag{position:absolute;top:7px;left:8px;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--mute)}
+/* visuals */
+.tel{background:var(--dark);color:#fff;font-weight:900;font-size:17px;padding:6px 12px;border-radius:6px;line-height:1.3;text-align:center}
+.tel span{color:#E8A9B0;font-size:24px}
+.price{display:flex;align-items:center;gap:12px}
+.price s{color:var(--mute);font-weight:700;font-size:20px}
+.price b{font-size:44px;font-weight:900;color:var(--pink);letter-spacing:-1px}
+.bug{position:absolute;right:10px;top:10px;background:#F6E4E6;font-weight:900;font-size:13px;padding:2px 8px;border-radius:12px;transform:rotate(8deg);border:2px solid var(--ink)}
+.q{font-weight:900;font-size:22px}.q em{font-style:normal;color:var(--pink);font-size:34px}
+.timer{display:flex;gap:6px;align-items:center}
+.timer div{background:var(--dark);color:#fff;font-weight:900;font-size:30px;width:50px;height:54px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.timer p{font-weight:900;font-size:26px}
+.cap{position:absolute;bottom:7px;font-size:11px;font-weight:900;color:var(--pink)}
+.bars{width:85%}
+.bars .r{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:900;font-size:12px}
+.bars .r span{width:56px;text-align:right}
+.bars .b{height:22px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:12px}
+.bub{position:absolute;background:#F5E9DD;border-radius:14px;padding:5px 11px;font-weight:700;font-size:13px}
+.bub.main{background:var(--dark);color:#fff;font-size:15px;font-weight:900}
+.wave{display:flex;align-items:center;gap:3px;height:70px}
+.wave i{display:block;width:5px;border-radius:3px;background:var(--dark)}
+.pk{position:absolute;right:14px;top:10px;font-weight:900;color:var(--pink);font-size:22px;transform:rotate(-8deg)}
+.ba{display:flex;width:100%;height:100%}
+.ba>div{flex:1;position:relative}
+.ba .bf{background:#F5E9DD}.ba .af{background:#fff}
+.ba .lb{position:absolute;top:7px;left:8px;font-size:10px;font-weight:900;letter-spacing:1px}
+.sw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:60px;border-radius:10px 10px 4px 4px}
+.burst{font-weight:900;font-size:21px;color:#fff;background:var(--pink);padding:16px 30px;font-size:19px;clip-path:polygon(0 18%,12% 0,30% 14%,50% 0,68% 14%,88% 0,100% 20%,92% 50%,100% 80%,86% 100%,66% 86%,48% 100%,30% 86%,12% 100%,0 80%,8% 50%);}
+.cal{border:2px solid var(--ink);border-radius:8px;width:104px;overflow:hidden;text-align:center;background:#fff}
+.cal .t{background:var(--dark);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;padding:3px 0}
+.cal .n{font-size:34px;font-weight:900;line-height:1.3}
+.stats{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.stats div{padding:12px 10px;text-align:center;border-right:2px solid var(--ink)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1.15}
+.stats b small{font-size:16px}
+.stats span{font-size:13px;font-weight:700;color:#7A6558}
+.stats .hl b{color:var(--pink)}
+.foot{margin-top:12px;font-size:12px;font-weight:500;color:var(--mute);line-height:1.55}
+</style><style>
+.v .tag{display:none}
+.v .tc{position:absolute;right:7px;bottom:7px;font-size:10px;font-weight:900;color:var(--mute);letter-spacing:.5px}
+.v .tb{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--pink);transform-origin:left;transform:scaleX(0)}
+</style></head><body><div class="wrap">
+
+<header>
+  <div>
+    <div class="kicker"><i></i>TikTok Shop 動画の作り方</div>
+    <h1>売れる動画の<br>冒頭フック<em>12</em><small>選</small></h1>
+  </div>
+  <div class="src"><b>FastMoss調べ</b><br>日本 / 2026.11.7〜12.5<br>動画経由の販売数<br>TOP20本の冒頭を分析</div>
+</header>
+
+<!-- 01 -->
+<section class="sec">
+  <div class="sh"><span class="no">01</span><h2>言葉で止める</h2><span class="en">COPY</span></div>
+  <div class="row">
+    <div class="c"><h3>悩み名指し</h3>
+      <div class="v"><span class="tag">0.0s</span><div class="tel">立ち仕事でしんどい人は<br><span>これ!!</span></div></div>
+      <p class="d">1行目で「誰向けか」を呼ぶ</p><p class="k">インソール 1,231個／150万再生</p></div>
+    <div class="c"><h3>価格バグ宣言</h3>
+      <div class="v"><div class="price"><s>¥1,100</s><b>¥110</b></div><div class="bug">バグ？</div></div>
+      <p class="d">「破格」「バグ」で値段から入る</p><p class="k">チーク 1,047個・尺わずか11秒</p></div>
+    <div class="c"><h3>「知ってる？」問い</h3>
+      <div class="v"><span class="tag">0.0s</span><p class="q">このリップ<br>知ってる<em>？</em></p></div>
+      <p class="d">知らない人を置いていかない</p><p class="k">リップ 1,141個／210万再生</p></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="sec">
+  <div class="sh"><span class="no">02</span><h2>損得で止める</h2><span class="en">DEAL</span></div>
+  <div class="row">
+    <div class="c"><h3>残り時間カウント</h3>
+      <div class="v"><div class="timer"><div>02</div><p>:</p><div>00</div><p>:</p><div>00</div></div><span class="cap">無料特典 終了まで</span></div>
+      <p class="d">締切を冒頭で突きつける</p><p class="k">化粧水 GMV243万円・尺14秒</p></div>
+    <div class="c"><h3>他モール比較</h3>
+      <div class="v"><div class="bars">
+        <div class="r"><span>他モール</span><div class="b" style="width:88%;background:#D9C9BC">高い</div></div>
+        <div class="r"><span style="color:var(--pink)">TikTok</span><div class="b" style="width:38%;background:var(--pink)">安</div></div>
+      </div></div>
+      <p class="d">「〇〇ですらこの値段ない」</p><p class="k">パウダー 941個／540万再生</p></div>
+    <div class="c"><h3>逆質問で巻き込む</h3>
+      <div class="v"><div class="bub main" style="left:14px;top:16px">皆どうやって買ってるの？</div>
+        <div class="bub" style="right:12px;top:58px">クーポンで！</div><div class="bub" style="left:30px;top:76px">初回特典だよ</div></div>
+      <p class="d">自分が困ってる側に立つ</p><p class="k">カルパス 795個／コメ76件</p></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="sec">
+  <div class="sh"><span class="no">03</span><h2>五感で止める</h2><span class="en">SENSE</span></div>
+  <div class="row">
+    <div class="c"><h3>ASMR開封音</h3>
+      <div class="v"><div class="wave">
+        <i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:10px"></i>
+        <i style="height:62px;background:var(--pink)"></i><i style="height:48px;background:var(--pink)"></i><i style="height:68px;background:var(--pink)"></i><i style="height:40px;background:var(--pink)"></i><i style="height:56px;background:var(--pink)"></i><i style="height:30px;background:var(--pink)"></i>
+        <i style="height:14px"></i><i style="height:9px"></i><i style="height:12px"></i><i style="height:8px"></i></div><span class="pk">パキッ</span></div>
+      <p class="d">割る・開ける音を0秒目に置く</p><p class="k">割れチョコ 2,137個（1位）</p></div>
+    <div class="c"><h3>ビフォーアフター即見せ</h3>
+      <div class="v" style="display:block"><div class="ba">
+        <div class="bf"><span class="lb">BEFORE</span><div class="sw" style="background:#C9B5A6;background-image:radial-gradient(circle,#8F7868 3px,transparent 4px);background-size:12px 12px"></div></div>
+        <div class="af"><span class="lb" style="color:var(--pink)">AFTER</span><div class="sw" style="background:var(--dark)"></div></div></div></div>
+      <p class="d">毛玉が消える瞬間を先に見せる</p><p class="k">毛玉取り GMV183万円</p></div>
+    <div class="c"><h3>叫びリアクション</h3>
+      <div class="v"><div class="burst">どうしてくれんねん!!</div></div>
+      <p class="d">感情が先、商品説明は後</p><p class="k">エンゲージ率1.46%（20本中最高）</p></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="sec">
+  <div class="sh"><span class="no">04</span><h2>シーンで止める</h2><span class="en">SCENE</span></div>
+  <div class="row">
+    <div class="c"><h3>ながら使いシーン</h3>
+      <div class="v"><svg width="200" height="96" viewBox="0 0 200 96">
+        <rect x="10" y="84" width="180" height="6" rx="3" fill="#3B2C26"/>
+        <path d="M86 84 L100 52 L114 84" stroke="#3B2C26" stroke-width="5" fill="none" stroke-linejoin="round"/>
+        <rect x="62" y="8" width="76" height="46" rx="6" fill="#fff" stroke="#3B2C26" stroke-width="4"/>
+        <polygon points="94,22 94,40 110,31" fill="#B4505D"/>
+        <circle cx="160" cy="68" r="12" fill="#E8A9B0"/><text x="148" y="40" font-size="12" font-weight="900" font-family="N">動画中</text></svg></div>
+      <p class="d">使ってる場面から始める</p><p class="k">スマホスタンド 1,958個／590万再生</p></div>
+    <div class="c"><h3>横顔シルエット</h3>
+      <div class="v"><svg width="170" height="100" viewBox="0 0 170 100">
+        <path d="M70 96 C66 80 58 74 52 70 C46 60 44 46 50 32 C58 14 84 8 100 18 C110 24 114 34 112 42 L118 52 L112 56 C114 62 112 68 106 70 C104 78 100 84 92 84 L90 96 Z" fill="#3B2C26"/>
+        <path d="M106 50 C114 52 122 58 120 66 C118 74 110 78 100 76 L94 60 Z" fill="#fff" stroke="#3B2C26" stroke-width="3"/>
+        <path d="M128 40 L150 30 M130 58 L156 58 M128 76 L150 86" stroke="#B4505D" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <p class="d">一番盛れる角度を最初の画に</p><p class="k">マスク 1,048個（広告なしで達成）</p></div>
+    <div class="c"><h3>季節イベント便乗</h3>
+      <div class="v"><div class="cal"><div class="t">BLACK FRIDAY</div><div class="n">11/28</div></div><span class="bug" style="top:14px;right:22px">きた！</span></div>
+      <p class="d">「〇〇きた！」で今見る理由</p><p class="k">スマートウォッチ GMV172万円</p></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div><b>34<small>秒</small></b><span>平均尺</span></div>
+  <div class="hl"><b>23<small>秒</small></b><span>尺の中央値</span></div>
+  <div><b>12<small>/20本</small></b><span>30秒以内</span></div>
+  <div class="hl"><b>18<small>/20本</small></b><span>広告も併用</span></div>
+</div>
+<p class="foot">※FastMossの動画検索（日本・EC動画・動画経由販売数順）上位20本のキャプション／指標から冒頭パターンを分類。販売数・GMVは推定値。</p>
+</div><script>
+const L=2400, S=1400; // loop length, loop start
+const cs=[...document.querySelectorAll('.c')];
+cs.forEach(c=>{const v=c.querySelector('.v');v.insertAdjacentHTML('beforeend','<span class="tc">0.0s</span><div class="tb"></div>');});
+const A=(el,kf,o={})=>el&&el.animate(kf,Object.assign({delay:S,duration:L,iterations:Infinity,fill:'both',easing:'linear'},o));
+const E='cubic-bezier(.33,1,.68,1)';
+// intro
+document.querySelectorAll('header').forEach(h=>h.animate([{opacity:0,transform:'translateY(-16px)'},{opacity:1,transform:'none'}],{duration:500,fill:'both',easing:E}));
+document.querySelectorAll('.sh').forEach((h,i)=>h.animate([{opacity:0},{opacity:1}],{delay:200+i*150,duration:300,fill:'both'}));
+cs.forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{delay:250+i*70,duration:450,fill:'both',easing:E}));
+document.querySelector('.stats').animate([{opacity:0},{opacity:1}],{delay:1100,duration:400,fill:'both'});
+cs.forEach(c=>A(c.querySelector('.tb'),[{transform:'scaleX(0)'},{transform:'scaleX(1)',offset:.84},{transform:'scaleX(1)'}]));
+const q=i=>cs[i].querySelector.bind(cs[i]), qa=i=>cs[i].querySelectorAll.bind(cs[i]);
+// 1 悩み名指し
+A(q(0)('.tel'),[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1.08)',offset:.1},{transform:'scale(1)',offset:.16},{opacity:1,transform:'scale(1)',offset:.92},{opacity:0,transform:'scale(1)'}]);
+A(q(0)('.tel span'),[{transform:'scale(1)'},{transform:'scale(1)',offset:.22},{transform:'scale(1.35)',offset:.3},{transform:'scale(1)',offset:.38},{transform:'scale(1)'}]);
+// 2 価格バグ
+A(q(1)('.price s'),[{opacity:1},{opacity:1,offset:.2},{opacity:.5,offset:.3},{opacity:.5}]);
+A(q(1)('.price b'),[{opacity:0,transform:'translateY(-40px)'},{opacity:0,transform:'translateY(-40px)',offset:.2},{opacity:1,transform:'translateY(4px)',offset:.32},{transform:'none',offset:.38},{opacity:1,transform:'none'}]);
+A(q(1)('.bug'),[{opacity:0,transform:'scale(0) rotate(8deg)'},{opacity:0,transform:'scale(0) rotate(8deg)',offset:.4},{opacity:1,transform:'scale(1.2) rotate(-6deg)',offset:.48},{opacity:1,transform:'scale(1) rotate(8deg)',offset:.56},{opacity:1,transform:'scale(1) rotate(8deg)'}]);
+// 3 問いズーム
+A(q(2)('.q'),[{transform:'scale(1)'},{transform:'scale(1.22)',offset:.85},{transform:'scale(1.22)'}],{easing:'ease-out'});
+A(q(2)('.q em'),[{transform:'translateY(0)'},{transform:'translateY(0)',offset:.3},{transform:'translateY(-8px)',offset:.38},{transform:'translateY(0)',offset:.46},{transform:'translateY(0)'}]);
+// 5 比較バー
+qa(4)('.bars .b').forEach((b,j)=>A(b,[{transform:'scaleX(0)'},{transform:'scaleX(0)',offset:.05+j*.25},{transform:'scaleX(1)',offset:.25+j*.25},{transform:'scaleX(1)'}],{easing:'ease-out'}));
+qa(4)('.bars .b').forEach(b=>b.style.transformOrigin='left');
+// 6 逆質問
+qa(5)('.bub').forEach((b,j)=>A(b,[{opacity:0,transform:'translateY(10px) scale(.9)'},{opacity:0,transform:'translateY(10px) scale(.9)',offset:.05+j*.22},{opacity:1,transform:'none',offset:.13+j*.22},{opacity:1,transform:'none',offset:.92},{opacity:0,transform:'none'}]));
+// 7 ASMR
+qa(6)('.wave i').forEach((b,j)=>{const pink=b.style.background;const st=pink?.3:0; A(b,pink?[{transform:'scaleY(.12)'},{transform:'scaleY(.12)',offset:.3},{transform:'scaleY(1.1)',offset:.34},{transform:'scaleY(.6)',offset:.42+j%3*.03},{transform:'scaleY(1)',offset:.5},{transform:'scaleY(.12)',offset:.8},{transform:'scaleY(.12)'}]:[{transform:'scaleY(1)'},{transform:'scaleY(.5)',offset:.25+(j%4)*.1},{transform:'scaleY(1)'}]);});
+A(q(6)('.pk'),[{opacity:0,transform:'scale(.4) rotate(-8deg)'},{opacity:0,transform:'scale(.4) rotate(-8deg)',offset:.3},{opacity:1,transform:'scale(1.3) rotate(-8deg)',offset:.36},{opacity:1,transform:'scale(1) rotate(-8deg)',offset:.44},{opacity:1,transform:'scale(1) rotate(-8deg)',offset:.85},{opacity:0,transform:'scale(1) rotate(-8deg)'}]);
+// 8 ビフォーアフター wipe
+A(q(7)('.ba .af'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 100% 0 0)',offset:.15},{clipPath:'inset(0 0 0 0)',offset:.5},{clipPath:'inset(0 0 0 0)'}],{easing:'ease-in-out'});
+// 9 叫び
+A(q(8)('.burst'),[{transform:'scale(.3)'},{transform:'scale(1.15) rotate(-4deg)',offset:.08},{transform:'rotate(3deg)',offset:.14},{transform:'rotate(-3deg)',offset:.2},{transform:'rotate(3deg)',offset:.26},{transform:'rotate(0)',offset:.32},{transform:'none'}]);
+// 10 ながら
+A(q(9)('polygon'),[{transform:'scale(1)'},{transform:'scale(1.25)',offset:.5},{transform:'scale(1)'}],{duration:L/2,iterations:Infinity});
+q(9)('polygon').style.transformOrigin='100px 31px';
+A(q(9)('circle'),[{transform:'translateY(0)'},{transform:'translateY(-14px)',offset:.3},{transform:'translateY(0)',offset:.6},{transform:'translateY(0)'}],{easing:'ease-in-out'});
+q(9)('circle').style.transformBox='fill-box';
+// 11 横顔
+const sil=q(10)('svg');A(sil,[{transform:'rotate(-6deg) scale(.95)'},{transform:'rotate(0) scale(1.05)',offset:.4},{transform:'rotate(0) scale(1.05)'}],{easing:'ease-out'});
+A(sil.querySelector('path:last-child'),[{opacity:0},{opacity:0,offset:.4},{opacity:1,offset:.45},{opacity:.2,offset:.55},{opacity:1,offset:.65},{opacity:1}]);
+// 12 イベント
+A(q(11)('.cal .n'),[{transform:'rotateX(90deg)'},{transform:'rotateX(90deg)',offset:.1},{transform:'rotateX(0)',offset:.25},{transform:'none'}],{easing:'ease-out'});
+A(q(11)('.bug'),[{opacity:0,transform:'scale(0) rotate(8deg)'},{opacity:0,transform:'scale(0) rotate(8deg)',offset:.3},{opacity:1,transform:'scale(1.25) rotate(-6deg)',offset:.38},{opacity:1,transform:'scale(1) rotate(8deg)',offset:.46},{opacity:1,transform:'scale(1) rotate(8deg)'}]);
+const tcs=[...document.querySelectorAll('.tc')], tags=[...document.querySelectorAll('.v .tag')];
+const timer=cs[3].querySelectorAll('.timer div');
+window.renderAt=t=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t;});
+  const lt=t<S?0:(t-S)%L, sec=Math.min(2,lt/1000).toFixed(1)+'s';
+  tcs.forEach(e=>e.textContent=sec); tags.forEach(e=>e.textContent=sec);
+  const rem=7200-Math.floor(Math.max(0,t-S)/1000*1);const h=Math.floor(rem/3600),m=Math.floor(rem%3600/60),s=rem%60;
+  [h,m,s].forEach((v,i)=>timer[i].textContent=String(v).padStart(2,'0'));};
+renderAt(0);
+</script></body></html>
